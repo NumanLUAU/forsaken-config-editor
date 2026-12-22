@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Config editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+	<div class="brand">Config editor</div>
+	<div class="actions">
+		<div class="menu">
+			<button id="btnNew" class="btn">New config ▾</button>
+			<div class="menu-list" id="newMenu" hidden>
+				<button data-new="survivor">New survivor</button>
+				<button data-new="killer">New killer</button>
+			</div>
+		</div>
+		<button id="btnPaste" class="btn" title="Replace the config with what is on your clipboard">Paste from clipboard</button>
+		<button id="btnOpen" class="btn">Open file</button>
+		<span class="sep"></span>
+		<button id="btnUndo" class="btn" title="Undo (Ctrl+Z outside a text box)">Undo</button>
+		<button id="btnRedo" class="btn" title="Redo">Redo</button>
+		<span class="sep"></span>
+		<button id="btnCopy" class="btn primary">Copy config</button>
+		<button id="btnDownload" class="btn">Download .lua</button>
+	</div>
+</header>
+
+<main class="layout">
+	<section class="pane editor">
+		<nav class="tabs" id="tabs"></nav>
+		<div class="status" id="status" hidden></div>
+		<div class="body" id="form"></div>
+	</section>
+
+	<section class="pane preview">
+		<nav class="tabs ptabs" id="ptabs">
+			<button data-p="info">INFO</button>
+			<button data-p="card">CARD</button>
+			<button data-p="shop">SHOP</button>
+		</nav>
+		<div class="body" id="preview"></div>
+		<div class="foot" id="previewFoot"></div>
+	</section>
+</main>
+
+<input type="file" id="fileLua" accept=".lua,.luau,.txt,text/plain" hidden>
+<input type="file" id="fileImg" accept="image/*" hidden>
+<div class="toast" id="toast" hidden></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
